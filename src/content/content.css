@@ -1,0 +1,237 @@
+:root { --rn-silver: #d6d6d6; --rn-white: #f7f7f7; --rn-ink: #151515; }
+
+/* Light. The layer is the first thing in the watch page and the page's own blocks are positioned, so they paint
+   over it in document order. No stacking context is made: one would trap the layers given to parts in the editor. */
+[data-rn-glow] ytd-watch-flexy > :where(#columns, #full-bleed-container) { position: relative; }
+[data-rn-glow] #cinematics, [data-rn-glow] #cinematics-container, [data-rn-glow] #cinematics-full-bleed-container { display: none !important; }
+.rn-glow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.rn-glow canvas { position: absolute; transition: opacity .6s; }
+.rn-glow-inner { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+ytd-watch-flexy { position: relative; }
+#secondary, #below, #masthead-container { transition: opacity .5s; }
+[data-rn-dim] #secondary:not(:hover, :focus-within), [data-rn-dim] #below:not(:hover, :focus-within) { opacity: .28; }
+
+/* Subtitles */
+[data-rn-subs] #movie_player .caption-window { display: none !important; }
+.rn-subs { position: absolute; left: 0; right: 0; bottom: 74px; z-index: 40; display: flex; justify-content: center; pointer-events: none; transition: bottom .15s; container-type: inline-size; }
+.ytp-autohide .rn-subs { bottom: 28px; }
+.rn-subs[hidden], [data-rn-listening] .rn-subs { display: none; }
+.rn-sub-box { pointer-events: auto; max-width: 84%; text-align: center; font-family: "YouTube Noto", Roboto, system-ui, sans-serif; line-height: 1.35; user-select: text; cursor: text; padding: .35em .8em; border-radius: 6px; font-size: calc(clamp(14px, 2.3cqw, 34px) * var(--rn-sub-scale, 1)); text-wrap: balance; }
+.rn-sub-orig { color: #fff; }
+.rn-sub-tr { color: var(--rn-silver); font-size: .92em; }
+.rn-sub-tr:empty { display: none; }
+.rn-subs[data-look=plate] .rn-sub-box { background: rgb(12 12 12 / .84); }
+.rn-subs[data-look=outline] .rn-sub-box { font-weight: 600; paint-order: stroke fill; -webkit-text-stroke: 4px rgb(0 0 0 / .85); }
+.rn-subs[data-look=paper] .rn-sub-box { background: var(--rn-white); }
+.rn-subs[data-look=paper] .rn-sub-orig { color: #202020; }
+.rn-subs[data-look=paper] .rn-sub-tr { color: #424242; }
+.rn-subs[data-blur] .rn-sub-tr { filter: blur(7px); transition: filter .12s; }
+.rn-subs[data-blur] .rn-sub-box:hover .rn-sub-tr { filter: none; }
+
+.rn-subs[data-look=contrast] .rn-sub-box { background: #000; font-weight: 700; }
+.rn-subs[data-look=contrast] .rn-sub-tr { color: #fff; }
+[data-rn-glow-boost] ytd-watch-flexy[theater] :is(.rn-glow canvas, .rn-glow-inner) { opacity: 1 !important; }
+
+/* Player bar */
+.rn-buttons { display: inline-flex; height: 100%; align-items: center; vertical-align: top; }
+#movie_player .rn-btn { display: inline-flex !important; align-items: center; justify-content: center; width: 38px; padding: 0; color: #fff; }
+.rn-btn svg { width: 22px !important; height: 22px !important; padding: 0 !important; }
+.rn-btn:hover { color: var(--rn-silver) !important; }
+.rn-btn-speed span { font: 600 13px/1 Roboto, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+[data-rn-listening] #movie_player .rn-btn-listen, [data-rn-fill] #movie_player .rn-btn-fill {
+  background: rgb(255 255 255 / .2);
+  box-shadow: inset 0 -2px var(--rn-silver);
+}
+.ytp-small-mode .rn-btn-pip, .ytp-small-mode .rn-btn-fill, .ytp-embed .rn-buttons { display: none !important; }
+.rn-marks { position: absolute; inset: 0; pointer-events: none; z-index: 45; }
+.rn-marks i { position: absolute; top: 0; bottom: 0; min-width: 2px; background: var(--rn-silver); opacity: .85; }
+.rn-toast { position: absolute; left: 20px; top: 20px; z-index: 70; display: flex; gap: 14px; align-items: center; padding: 10px 14px; border-radius: 8px; background: var(--rn-white); color: #202020; font: 500 14px/1.4 Roboto, system-ui, sans-serif; }
+.rn-toast button { border: 0; background: none; color: #242424; font: inherit; font-weight: 700; cursor: pointer; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+.rn-votes { margin-inline-start: 6px; }
+dislike-button-view-model button:has(.rn-votes) { width: auto !important; padding-inline: 16px !important; }
+
+/* Fill the window */
+[data-rn-fill] { overflow: hidden !important; }
+[data-rn-fill] #masthead-container, [data-rn-fill] #secondary, [data-rn-fill] #below, [data-rn-fill] .rn-glow { display: none !important; }
+[data-rn-fill] #movie_player { position: fixed !important; inset: 0; width: 100vw !important; height: 100vh !important; z-index: 2100; background: #000; border-radius: 0 !important; }
+[data-rn-fill] #movie_player video { left: 0 !important; top: 0 !important; width: 100vw !important; height: 100vh !important; object-fit: contain; }
+
+/* Tidy */
+[data-rn-no-shorts] :is(ytd-reel-shelf-renderer, ytd-rich-shelf-renderer[is-shorts], grid-shelf-view-model:has(a[href^="/shorts"]), ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]), ytd-guide-entry-renderer:has(a[title="Shorts"]), ytd-mini-guide-entry-renderer:has(a[title="Shorts"]), ytd-video-renderer:has(a[href^="/shorts"]), ytd-rich-item-renderer:has(a[href^="/shorts"])) { display: none !important; }
+[data-rn-no-end] #movie_player :is(.ytp-ce-element, .ytp-endscreen-content, .ytp-fullscreen-grid, .html5-endscreen) { display: none !important; }
+[data-rn-focus] ytd-watch-flexy :is(#related, #comments, ytd-merch-shelf-renderer) { display: none !important; }
+[data-rn-no-ad-tiles] :is(ytd-ad-slot-renderer, #player-ads, #masthead-ad, ytd-rich-item-renderer:has(ytd-ad-slot-renderer), ytd-promoted-sparkles-web-renderer, ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"]) { display: none !important; }
+
+/* Listening mode */
+.rn-listen { position: absolute; inset: 0; z-index: 30; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4%; padding: 3% 5% 76px; box-sizing: border-box; background: var(--rn-ink); color: var(--rn-white); font: 400 14px/1.45 Roboto, system-ui, sans-serif; overflow: hidden; container-type: size; text-align: start; }
+.rn-listen * { box-sizing: border-box; }
+.rn-l-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .6;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, #000 0%, #0009 42%, #0004 65%), linear-gradient(#000 25%, transparent 95%);
+  mask-composite: intersect;
+}
+.rn-listen[data-rn-theme=noir] .rn-l-bg { filter: grayscale(1); }
+.rn-listen .rn-l-stage, .rn-listen .rn-l-side { text-shadow: 0 1px 4px #000a; }
+.rn-l-stage, .rn-l-side { position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.rn-l-stage { align-items: center; justify-content: center; gap: 12px; }
+.rn-l-arch { position: relative; aspect-ratio: 300 / 330; flex: 0 1 auto; height: min(64cqh, 46cqw); min-height: 0; }
+.rn-l-art { position: absolute; left: 14%; top: 13%; width: 72%; height: 82%; overflow: hidden; border-radius: 999px 999px 6px 6px; }
+/* The 4:3 thumbnail carries black bars above and below; 136% crops them off. */
+.rn-l-art img { position: absolute; left: 0; top: -18%; width: 100%; height: 136%; object-fit: cover; filter: grayscale(1); }
+.rn-arch { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; cursor: pointer; touch-action: none; }
+.rn-arch:focus-visible { outline: 2px solid var(--rn-silver); outline-offset: 6px; border-radius: 12px; }
+.rn-arch circle { fill: rgb(255 255 255 / .22); transition: fill .3s; }
+.rn-arch circle.on { fill: var(--rn-silver); }
+.rn-arch circle.now { fill: #fff; filter: drop-shadow(0 0 6px var(--rn-silver)); }
+.rn-l-meta { display: grid; gap: 2px; text-align: center; max-width: 100%; flex: none; }
+.rn-l-meta strong { font: 600 clamp(16px, 2.5cqw, 28px)/1.15 Baskerville, Georgia, serif; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.rn-l-meta span { opacity: .75; } .rn-l-time { font-variant-numeric: tabular-nums; }
+.rn-listen button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.rn-listen button:focus-visible, .rn-listen select:focus-visible { outline: 2px solid var(--rn-silver); outline-offset: 2px; }
+.rn-l-tabs { display: flex; gap: 20px; flex: none; border-bottom: 1px solid rgb(255 255 255 / .22); }
+.rn-l-tabs button { padding: 8px 0; opacity: .65; border-bottom: 2px solid transparent; }
+.rn-l-tabs button[aria-selected=true] { opacity: 1; border-color: var(--rn-silver); }
+.rn-l-pane { position: relative; flex: 1; min-height: 0; overflow-y: auto; margin: 10px 0; scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / .3) transparent; }
+.rn-l-pane ol { list-style: none; margin: 0; padding: 0; }
+.rn-l-pane li button { display: flex; gap: 14px; width: 100%; padding: 7px 0; text-align: start; font-size: clamp(14px, 1.7cqw, 19px); line-height: 1.4; opacity: .55; }
+.rn-l-pane li button:hover, .rn-l-pane li.now button { opacity: 1; }
+.rn-l-pane li.now button { color: var(--rn-silver); }
+.rn-l-pane li p { margin: 0; padding: 5px 0; font-size: 16px; opacity: .85; }
+.rn-l-pane time { font-variant-numeric: tabular-nums; flex: none; min-width: 3.4em; }
+.rn-l-empty { opacity: .7; margin: 12px 0; }
+.rn-l-foot { display: flex; flex-wrap: wrap; gap: 10px 20px; justify-content: space-between; align-items: center; flex: none; font-size: 13px; }
+.rn-l-foot select { margin-inline-start: 8px; font: inherit; color: inherit; background: rgb(255 255 255 / .12); border: 0; border-radius: 6px; padding: 5px 8px; }
+.rn-l-foot option { color: #202020; background: var(--rn-white); }
+.rn-l-foot button { text-decoration: underline; text-underline-offset: 3px; }
+@container (max-width: 620px) { .rn-l-meta span:not(.rn-l-time) { display: none; } }
+.rn-drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 2147483000; }
+@media (prefers-reduced-motion: reduce) { .rn-glow canvas, .rn-arch circle, .rn-subs { transition: none; } }
+
+/* ---- YouTube theme. look.js sets the colours as --rn-t-*; the rest derives from them. */
+html:root[data-rn-yt-theme], html:root[data-rn-yt-theme] [dark] {
+  --rn-t-muted: color-mix(in srgb, var(--rn-t-text) 64%, var(--rn-t-bg));
+  --rn-t-line: color-mix(in srgb, var(--rn-t-accent) 22%, transparent);
+  --rn-t-soft: color-mix(in srgb, var(--rn-t-text) 10%, transparent);
+  --rn-t-panel: color-mix(in srgb, var(--rn-t-surface) 82%, transparent);
+  color-scheme: dark;
+}
+/* YouTube's own colour variables are recoloured by look.js, which reads them from the page's stylesheets. */
+html:root[data-rn-yt-theme][data-rn-yt-light], html:root[data-rn-yt-theme][data-rn-yt-light] [dark] { color-scheme: light; }
+html:root[data-rn-yt-theme] { background: var(--rn-t-bg) !important; }
+html[data-rn-yt-theme] :is(ytd-app, ytd-mini-guide-renderer, tp-yt-app-drawer #guide-content) { background: var(--rn-t-bg) !important; color: var(--rn-t-text); }
+html[data-rn-yt-theme] ytd-masthead #background { background: var(--rn-t-bg) !important; opacity: 1 !important; }
+html[data-rn-yt-theme] [id^="youtube-paths"] path { fill: var(--rn-t-text) !important; }
+html[data-rn-yt-theme] a.yt-simple-endpoint.yt-formatted-string, html[data-rn-yt-theme] .yt-core-attributed-string__link--call-to-action-color { color: var(--rn-t-accent) !important; }
+/* YouTube writes some text colours inline (description, video details), so the variables never reach them.
+   The exact values differ between YouTube's experiments: take the themed colour of the parent, then keep its two known greys muted. */
+html[data-rn-yt-theme] :is(.ytAttributedStringHost, .ytAttributedStringHost span, .yt-core-attributed-string, .yt-core-attributed-string span)[style*="color:"] { color: inherit !important; }
+html[data-rn-yt-theme] :is(.ytAttributedStringHost, .ytAttributedStringHost span, .yt-core-attributed-string, .yt-core-attributed-string span):is([style*="color: rgb(96, 96, 96)"], [style*="color: rgb(170, 170, 170)"]) { color: var(--rn-t-muted) !important; }
+html[data-rn-yt-theme] :is(.ytAttributedStringHost, .ytAttributedStringHost span, .yt-core-attributed-string, .yt-core-attributed-string span)[style*="color:"]:has(> a), html[data-rn-yt-theme] :is(.ytAttributedStringLinkCallToActionColor, .ytAttributedStringHost a[href]) { color: var(--rn-t-accent) !important; }
+html[data-rn-yt-theme] :is(.ytp-play-progress, .ytp-swatch-background-color, .ytThumbnailOverlayProgressBarHostWatchedProgressBarSegment, ytd-thumbnail-overlay-resume-playback-renderer #progress) { background: var(--rn-t-accent) !important; }
+html[data-rn-yt-theme] ::selection { background: color-mix(in srgb, var(--rn-t-accent) 45%, transparent); }
+html[data-rn-yt-theme] { scrollbar-color: color-mix(in srgb, var(--rn-t-accent) 40%, var(--rn-t-surface)) var(--rn-t-bg); }
+
+/* Wallpaper: one fixed layer behind the page, with the page's own backgrounds opened up to show it. */
+html[data-rn-yt-wall] body::before {
+  content: "";
+  position: fixed;
+  inset: -48px;
+  z-index: -1;
+  background: linear-gradient(color-mix(in srgb, var(--rn-t-bg) var(--rn-t-dim), transparent), color-mix(in srgb, var(--rn-t-bg) var(--rn-t-dim), transparent)), var(--rn-t-wall) center / cover no-repeat;
+}
+/* The theme pictures are small, so they are used as a soft wash, not as a photo. */
+html[data-rn-yt-wall=art] body::before { filter: blur(26px) saturate(1.15); }
+html[data-rn-yt-wall=art][data-rn-yt-mono] body::before { filter: blur(26px) grayscale(1); }
+/* Each rule below repeats the id so it outranks the plain theme rule above it. */
+html[data-rn-yt-wall] :is(ytd-app, ytd-mini-guide-renderer):not(#rn) { background: transparent !important; }
+html[data-rn-yt-wall] :is(tp-yt-app-drawer #guide-content, ytd-masthead #background):not(#rn) { background: color-mix(in srgb, var(--rn-t-bg) 72%, transparent) !important; backdrop-filter: blur(18px); }
+html[data-rn-yt-wall] #frosted-glass { display: none !important; }
+
+/* Panels: each part of the page gets the theme's surface, edge and corner. */
+html[data-rn-yt-panels] ytd-masthead #background:not(#rn) {
+  background: linear-gradient(90deg, var(--rn-t-bg) 55%, color-mix(in srgb, var(--rn-t-bg) 45%, transparent) 88%), var(--rn-t-art, none) right var(--rn-t-horizon) / 46% auto no-repeat, var(--rn-t-bg) !important;
+  border-block-end: 1px solid var(--rn-t-line);
+}
+html[data-rn-yt-panels][data-rn-yt-mono] ytd-masthead #background { filter: grayscale(1); }
+html[data-rn-yt-panels] #guide-content { border-inline-end: 1px solid var(--rn-t-line); }
+html[data-rn-yt-panels] ytd-watch-flexy :is(ytd-watch-metadata, ytd-comments#comments, #related, ytd-playlist-panel-renderer#playlist #container, ytd-live-chat-frame) {
+  box-sizing: border-box;
+  border: 1px solid var(--rn-t-line);
+  border-radius: 16px;
+  background: var(--rn-t-panel);
+  box-shadow: 0 10px 30px rgb(0 0 0 / .22);
+}
+html[data-rn-yt-panels] ytd-watch-flexy :is(ytd-watch-metadata, ytd-comments#comments, #related) { padding: 14px 16px; margin-block: 12px; }
+html[data-rn-yt-panels] ytd-watch-flexy #description.ytd-watch-metadata { background: var(--rn-t-soft); }
+/* The season and holiday themes put their ornament in the top corner of the main panels, as part of the panel's
+   background: whatever YouTube places in that corner is drawn over it and stays readable. The title and the first
+   suggestion still make room. Not on the playlist or the chat, whose corner holds buttons. The extra id only lifts
+   this rule over the panel rule above, whose list contains two ids. */
+html[data-rn-yt-panels][data-rn-yt-deco] ytd-watch-flexy :is(ytd-watch-metadata, ytd-comments#comments, #related):not(#rn) {
+  background: var(--rn-t-deco) top right / 104px auto no-repeat, var(--rn-t-panel);
+}
+html[data-rn-yt-panels][data-rn-yt-deco] ytd-watch-flexy ytd-watch-metadata #title { padding-inline-end: 84px; }
+html[data-rn-yt-panels][data-rn-yt-deco] ytd-watch-flexy #related { padding-block-start: 52px; }
+html[data-rn-yt-panels][data-rn-yt-deco] tp-yt-app-drawer #guide-content:not(#rn):not(#rn) { background: var(--rn-t-deco) bottom 10px right / 96px auto no-repeat, color-mix(in srgb, var(--rn-t-bg) 72%, transparent) !important; }
+html[data-rn-yt-panels] ytd-rich-item-renderer { padding: 8px; border: 1px solid transparent; border-radius: 16px; box-sizing: border-box; transition: background .15s, border-color .15s; }
+html[data-rn-yt-panels] ytd-rich-item-renderer:hover { background: var(--rn-t-panel); border-color: var(--rn-t-line); }
+html[data-rn-yt-panels] :is(.ytChipShapeChip:not(.ytChipShapeActive), yt-chip-cloud-chip-renderer:not([selected], :has(.ytChipShapeChip))) { border: 1px solid var(--rn-t-line); }
+html[data-rn-yt-panels] .ytSearchboxComponentInputBox, html[data-rn-yt-panels] .ytSearchboxComponentSearchButton { border-color: var(--rn-t-line) !important; background: var(--rn-t-panel) !important; }
+
+/* Moving effects of the theme (fx.js), never in the way of a click: over the page and YouTube's top bar (2020),
+   under its side menu (2028, 2030), mini player (2030) and pop-up menus (2202). */
+/* The switch for the sound of the effects, on YouTube's top bar beside its own buttons, and the volume slider that
+   comes out under it while the pointer is on it, while the slider is dragged, or when the keyboard gets there. */
+.rn-top-fx { position: relative; flex: none; display: inline-flex; margin: 0 8px 0 0; }
+.rn-top-sound { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--yt-spec-text-primary, #fff); cursor: pointer; }
+.rn-top-sound:hover { background: var(--yt-spec-10-percent-layer, rgba(255, 255, 255, .1)); }
+.rn-top-sound:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.rn-top-sound svg { width: 24px; height: 24px; pointer-events: none; }
+.rn-top-sound .off, .rn-top-fx[data-off] .on { display: none; }
+.rn-top-fx[data-off] .off { display: inline; }
+.rn-top-fx[data-off] .rn-top-sound { color: var(--yt-spec-text-secondary, #aaa); }
+/* The gap between button and box belongs to the slider's own element, so crossing it does not close it; and it
+   waits a moment before going, for a pointer that slips off the edge. */
+.rn-top-vol { position: absolute; top: 100%; left: 50%; z-index: 1; width: 208px; padding-top: 12px; transform: translateX(-50%); visibility: hidden; opacity: 0; transition: opacity .12s, visibility 0s .3s; }
+.rn-top-fx:is(:hover, [data-hold], :has(:focus-visible)) .rn-top-vol { visibility: visible; opacity: 1; transition-delay: 0s; }
+[data-rn-arrange] .rn-top-vol { display: none; }
+.rn-top-box { box-sizing: border-box; padding: 10px 14px 12px; border: 1px solid var(--rn-t-line, rgba(255, 255, 255, .14)); border-radius: 12px; background: var(--rn-t-surface, #282828); color: var(--rn-t-text, #fff); box-shadow: 0 8px 28px rgb(0 0 0 / .4); font: 500 12px/1.3 Roboto, system-ui, sans-serif; }
+.rn-top-box label { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 8px; }
+.rn-top-box output { font-variant-numeric: tabular-nums; color: var(--rn-t-accent, #3ea6ff); }
+.rn-top-box input { display: block; width: 100%; height: 16px; margin: 0; padding: 0; background: transparent; cursor: pointer; appearance: none; -webkit-appearance: none; }
+.rn-top-box input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--rn-t-accent, #3ea6ff) var(--rn-fill, 40%), var(--rn-t-soft, rgba(255, 255, 255, .2)) var(--rn-fill, 40%)); }
+.rn-top-box input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border: 0; border-radius: 50%; background: var(--rn-t-accent, #3ea6ff); box-shadow: 0 1px 3px rgb(0 0 0 / .4); }
+.rn-top-box input:focus-visible { outline: 2px solid var(--rn-t-accent, #3ea6ff); outline-offset: 4px; border-radius: 4px; }
+.rn-top-fx[data-off] .rn-top-box input { opacity: .55; }
+.rn-fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2024; pointer-events: none; }
+
+/* Home grid */
+html[data-rn-grid] ytd-rich-grid-renderer { --ytd-rich-grid-items-per-row: var(--rn-grid) !important; }
+
+/* ---- Layout editor */
+[data-rn-flip] ytd-watch-flexy[is-two-columns_] #columns { flex-direction: row-reverse; }
+[data-rn-flip] ytd-watch-flexy[is-two-columns_] #primary { margin-inline: 0 var(--ytd-margin-6x, 24px); padding-inline: var(--ytd-margin-6x, 24px) 0; }
+[data-rn-flip] ytd-watch-flexy[is-two-columns_] #secondary { padding-inline: var(--ytd-margin-6x, 24px) 0; }
+[data-rn-arrange] ytd-watch-flexy :is(#below, #secondary-inner) { min-height: 150px; }
+/* The column names float over the corner. They must take no room: the page has to look the same once editing ends. */
+[data-rn-arrange] [data-rn-zone] { position: relative; }
+[data-rn-arrange] [data-rn-zone]::before { content: attr(data-rn-zone); position: absolute; top: -9px; inset-inline-end: 0; z-index: 1; padding: 1px 8px; border-radius: 9px; background: rgb(62 166 255 / .16); color: var(--yt-sys-color-baseline--text-secondary, #888); font: 600 10px/1.6 Roboto, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; pointer-events: none; }
+[data-rn-arrange] ytd-app, [data-rn-arrange] ytd-app * { user-select: none !important; }
+[data-rn-arrange] [data-rn-part] * { pointer-events: none !important; }
+[data-rn-arrange] [data-rn-part] { pointer-events: auto !important; cursor: grab; outline: 1px dashed rgb(62 166 255 / .6); outline-offset: -1px; }
+[data-rn-arrange] [data-rn-part][data-rn-active] { outline: 2px solid #3ea6ff; }
+[data-rn-arrange] [data-rn-part]:focus-visible { outline: 3px solid #fff; box-shadow: 0 0 0 5px #3ea6ff; }
+[data-rn-arrange] [data-rn-part][data-rn-dragging] { opacity: .65; cursor: grabbing; }
+[data-rn-hidden] { display: none !important; }
+.rn-arrange-host { position: fixed; left: 0; bottom: 0; z-index: 2147483000; }
+.rn-ghost { position: fixed; left: 0; top: 0; z-index: 2147483002; padding: 8px 14px; border-radius: 999px; background: #fff; color: #111; font: 600 14px/1.3 Roboto, system-ui, sans-serif; box-shadow: 0 8px 24px rgb(0 0 0 / .45); pointer-events: none; }
+.rn-drop { position: fixed; z-index: 2147483001; height: 4px; border-radius: 4px; background: #3ea6ff; box-shadow: 0 0 0 2px rgb(0 0 0 / .45); pointer-events: none; }
+.rn-ghost[hidden], .rn-drop[hidden] { display: none; }
+/* With nothing left in the side column the video and everything under it take the whole width. */
+[data-rn-side-empty]:not([data-rn-arrange]) ytd-watch-flexy[is-two-columns_] #secondary:not(:has(ytd-engagement-panel-section-list-renderer[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"])) { display: none; }

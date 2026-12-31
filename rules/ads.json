@@ -1,0 +1,5 @@
+[
+  { "id": 1, "action": { "type": "block" }, "condition": { "requestDomains": ["doubleclick.net", "googlesyndication.com", "googleadservices.com"], "initiatorDomains": ["youtube.com"], "resourceTypes": ["script", "image", "xmlhttprequest", "sub_frame", "ping", "media", "other"] } },
+  { "id": 2, "action": { "type": "block" }, "condition": { "urlFilter": "||youtube.com/pagead/", "initiatorDomains": ["youtube.com"], "resourceTypes": ["script", "image", "xmlhttprequest", "sub_frame", "ping", "other"] } },
+  { "id": 3, "action": { "type": "block" }, "condition": { "urlFilter": "||youtube.com/api/stats/ads", "initiatorDomains": ["youtube.com"], "resourceTypes": ["image", "xmlhttprequest", "ping", "other"] } }
+]

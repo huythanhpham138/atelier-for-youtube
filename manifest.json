@@ -1,0 +1,104 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_name__",
+  "description": "__MSG_desc__",
+  "version": "0.6.0",
+  "default_locale": "en",
+  "minimum_chrome_version": "116",
+  "short_name": "Atelier",
+  "permissions": [
+    "storage",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://sponsor.ajay.app/*",
+    "https://returnyoutubedislikeapi.com/*",
+    "https://lrclib.net/*",
+    "https://live.dodopayments.com/*",
+    "https://test.dodopayments.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_popup": "src/ui/popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "48": "icons/48.png"
+    }
+  },
+  "options_ui": {
+    "page": "src/ui/options.html",
+    "open_in_tab": true
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/ui/alpine.jpg",
+        "src/ui/themes/*.jpg",
+        "src/ui/themes/deco/*.svg",
+        "src/content/sounds/*.ogg"
+      ],
+      "matches": [
+        "https://www.youtube.com/*"
+      ]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "src/page/adfilter.js",
+        "src/page/bridge.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "css": [
+        "src/content/content.css"
+      ],
+      "js": [
+        "src/shared/shop.js",
+        "src/shared/settings.js",
+        "src/shared/i18n.js",
+        "src/ui/preview.js",
+        "src/ui/panel.js",
+        "src/content/core.js",
+        "src/content/glow.js",
+        "src/content/subtitles.js",
+        "src/content/audio.js",
+        "src/content/playback.js",
+        "src/content/clean.js",
+        "src/content/sponsor.js",
+        "src/content/listen.js",
+        "src/content/drawer.js",
+        "src/content/look.js",
+        "src/content/fx-sound.js", "src/content/fx.js",
+        "src/content/arrange.js",
+        "src/content/main.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ads",
+        "enabled": false,
+        "path": "rules/ads.json"
+      }
+    ]
+  }
+}
